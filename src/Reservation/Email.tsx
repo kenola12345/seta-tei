@@ -2,16 +2,12 @@ import { useTranslation } from 'react-i18next';
 import React, { useMemo, useRef, useState } from 'react';
 import emailjs from '@emailjs/browser';
 import './styles/hover.css';
-import DatePicker, { registerLocale } from 'react-datepicker';
-import "react-datepicker/dist/react-datepicker.css";
-import { ja } from 'date-fns/locale';
+import DateCalendar from './DateCalendar';
 
 import { BiLoaderAlt } from 'react-icons/bi'
+import { FiChevronDown } from 'react-icons/fi'
 import { BlockedDate, BLOCKED_RANGES } from '../Data/blockedDates';
 import { useBlockedDates } from '../lib/useBlockedDates';
-
-// カレンダーを日本語表示にするためのロケール登録
-registerLocale('ja', ja);
 
 // 営業時間ごとの予約枠(ラスト入店 13:30 / 19:30、30分刻み)
 const LUNCH_SLOTS = ['11:30', '12:00', '12:30', '13:00', '13:30'];
@@ -27,6 +23,7 @@ const Email: React.FC = () => {
     // 日付 → 時間 の2ステップで選ぶ(初期値は空)
     const [startDate, setStartDate] = useState<Date | null>(null);
     const [time, setTime] = useState<string>("");
+    const [dateError, setDateError] = useState<boolean>(false)
     const [tel, setTel] = useState<string>("")
     const [num, setNum] = useState<string>("")
     const [parking, setParking] = useState<string>("")
@@ -84,6 +81,7 @@ const Email: React.FC = () => {
 
     const handleDateChange = (date: Date | null) => {
         setStartDate(date);
+        setDateError(false);
         // 日付を変えて、選んでいた時間が使えなくなった場合は選び直してもらう
         const m = getAvailableMeals(date);
         const next = [...(m.lunch ? LUNCH_SLOTS : []), ...(m.dinner ? DINNER_SLOTS : [])];
@@ -159,6 +157,12 @@ const isOff = (date: Date) => {
 
     const sendEmail = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        // カレンダーは標準の必須チェックが効かないため、日付が未選択ならここで止める
+        if (!startDate) {
+            setDateError(true);
+            document.getElementById('reserve-date-label')?.scrollIntoView({ block: 'center' });
+            return;
+        }
         setLoading(true);
             if (form.current) {
             console.log(form.current)
@@ -217,7 +221,7 @@ const isOff = (date: Date) => {
                         ].map((opt, i) => {
                             const checked = (parking || '無し') === opt.value
                             return (
-                                <label key={opt.value} className='relative cursor-pointer w-[8.5rem]'>
+                                <label key={opt.value} className='relative cursor-pointer w-[5.5rem]'>
                                     <input
                                         type='radio'
                                         name='parking'
@@ -242,48 +246,51 @@ const isOff = (date: Date) => {
                 <legend className='text-s block mb-2'>{t('homePage.form.time.name')}</legend>
                 <div className='flex gap-x-8 gap-y-5 flex-wrap'>
                     <div>
-                        <label htmlFor='reserve-date' className='block text-sm mb-2'>{t('homePage.form.time.step1')}</label>
-                        <DatePicker
+                        <label htmlFor='reserve-date' id='reserve-date-label' className='block text-sm mb-2'>{t('homePage.form.time.step1')}</label>
+                        <DateCalendar
                             id='reserve-date'
-                            required
-                            autoComplete='off'
-                            locale={i18n.language === 'ja' ? 'ja' : 'en'}
-                            className='border px-2 py-2 block w-[11rem]'
                             selected={startDate}
-                            placeholderText={t('homePage.form.time.datePlaceholder') + ''}
-                            dateFormat='yyyy/MM/dd (EEE)'
-                            filterDate={isOff}
-                            onChange={handleDateChange}
-                            popperPlacement='bottom-start'
+                            onSelect={handleDateChange}
+                            isSelectable={isOff}
+                            lang={i18n.language}
+                            placeholder={t('homePage.form.time.datePlaceholder') + ''}
+                            closeLabel={t('homePage.form.time.close') + ''}
+                            title={t('homePage.form.time.step1').replace(/^[①1]\.?\s*/, '')}
+                            hint={t('homePage.form.time.dateHint') + ''}
                         />
+                        {dateError && !startDate && <p className='text-sm text-pink-700'>{t('homePage.form.time.dateRequired')}</p>}
                     </div>
                     <div>
                         <label htmlFor='reserve-time' className='block text-sm mb-2'>{t('homePage.form.time.step2')}</label>
-                        <select
-                            id='reserve-time'
-                            required
-                            disabled={!startDate}
-                            value={time}
-                            onChange={(e) => setTime(e.target.value)}
-                            className='border pl-2 pr-8 py-2 block w-[11rem] disabled:text-gray-400 disabled:bg-gray-50'
-                        >
-                            <option value=''>{startDate ? t('homePage.form.time.timePlaceholder') : t('homePage.form.time.pickDateFirst')}</option>
-                            {/* ランチ / ディナーの見出しで区切る(その日営業する側だけ表示) */}
-                            {availableMeals.lunch && (
-                                <optgroup label={t('homePage.form.time.lunch') + ''}>
-                                    {LUNCH_SLOTS.map((slot) => (
-                                        <option key={slot} value={slot}>{slot}</option>
-                                    ))}
-                                </optgroup>
-                            )}
-                            {availableMeals.dinner && (
-                                <optgroup label={t('homePage.form.time.dinner') + ''}>
-                                    {DINNER_SLOTS.map((slot) => (
-                                        <option key={slot} value={slot}>{slot}</option>
-                                    ))}
-                                </optgroup>
-                            )}
-                        </select>
+                        {/* 標準の矢印は右余白を調整できないため、appearance-none + 自前の矢印にする */}
+                        <div className='relative w-[11rem]'>
+                            <select
+                                id='reserve-time'
+                                required
+                                disabled={!startDate}
+                                value={time}
+                                onChange={(e) => setTime(e.target.value)}
+                                className='appearance-none border pl-2 pr-9 py-2 block w-[11rem] bg-white rounded-none disabled:text-gray-400 disabled:bg-gray-50'
+                            >
+                                <option value=''>{startDate ? t('homePage.form.time.timePlaceholder') : t('homePage.form.time.pickDateFirst')}</option>
+                                {/* ランチ / ディナーの見出しで区切る(その日営業する側だけ表示) */}
+                                {availableMeals.lunch && (
+                                    <optgroup label={t('homePage.form.time.lunch') + ''}>
+                                        {LUNCH_SLOTS.map((slot) => (
+                                            <option key={slot} value={slot}>{slot}</option>
+                                        ))}
+                                    </optgroup>
+                                )}
+                                {availableMeals.dinner && (
+                                    <optgroup label={t('homePage.form.time.dinner') + ''}>
+                                        {DINNER_SLOTS.map((slot) => (
+                                            <option key={slot} value={slot}>{slot}</option>
+                                        ))}
+                                    </optgroup>
+                                )}
+                            </select>
+                            <FiChevronDown aria-hidden='true' className={'pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 ' + (startDate ? 'text-black' : 'text-gray-400')} />
+                        </div>
                     </div>
                 </div>
                 {/* メール送信用: 従来の DatePicker と同じ name='date' / yyyy/MM/dd HH:mm 形式 */}

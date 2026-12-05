@@ -1,0 +1,63 @@
+/* 予約フォームのカレンダー(react-day-picker)をサイトの紺色トーンに合わせる */
+.setatei-calendar {
+  --rdp-accent-color: #172554; /* blue-950 */
+  --rdp-accent-background-color: #e8ecf5;
+  --rdp-day-height: 42px;
+  --rdp-day-width: 42px;
+  --rdp-day_button-height: 38px;
+  --rdp-day_button-width: 38px;
+  --rdp-nav_button-height: 2rem;
+  --rdp-nav_button-width: 2rem;
+  --rdp-weekday-opacity: 0.6;
+  font-size: 15px;
+}
+
+.setatei-calendar .rdp-caption_label {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+/* 選択した日: 紺色の塗りつぶし */
+.setatei-calendar .rdp-selected .rdp-day_button {
+  background: #172554;
+  color: #fff;
+  border-color: #172554;
+}
+
+/* 今日: 細い枠線 */
+.setatei-calendar .rdp-today:not(.rdp-selected):not(.rdp-outside) .rdp-day_button {
+  border: 1px solid #172554;
+}
+
+.setatei-calendar .rdp-day:not(.rdp-selected) .rdp-day_button:hover:not(:disabled) {
+  background: var(--rdp-accent-background-color);
+}
+
+/* 休業日・予約できない日: 薄いグレー + 打ち消し線で「選べない」ことを明確にする */
+.setatei-calendar .rdp-disabled:not(.rdp-selected) {
+  opacity: 1;
+}
+.setatei-calendar .rdp-disabled:not(.rdp-selected) .rdp-day_button {
+  color: #b9bcc4;
+  text-decoration: line-through;
+}
+
+/* 日曜・土曜の曜日見出し */
+.setatei-calendar .rdp-weekday:first-child { color: #b4232a; }
+.setatei-calendar .rdp-weekday:last-child { color: #2b4a9b; }
+
+/* 日付選択モーダル: 背景を暗くぼかす */
+.setatei-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+}
+.setatei-dialog[open] {
+  animation: setatei-dialog-in 0.2s ease-out;
+}
+@keyframes setatei-dialog-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .setatei-dialog[open] { animation: none; }
+}

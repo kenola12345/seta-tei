@@ -23,7 +23,9 @@
             "timePlaceholder": "Select a time",
             "pickDateFirst": "Select a date first",
             "lunch": "Lunch",
-            "dinner": "Dinner"
+            "dinner": "Dinner",
+            "dateRequired": "Please select a date.",
+            "close": "Close"
         },
         "num": {
             "name": "People",
@@ -31,8 +33,8 @@
         },
         "parking": {
             "name": "Parking",
-            "option1": "no parking",
-            "option2": "parking"
+            "option1": "No",
+            "option2": "Yes"
         },
         "menu": {
             "name": "Menu Requests, if any",
@@ -73,7 +75,9 @@
             "timePlaceholder": "時間を選択",
             "pickDateFirst": "先に日付を選択",
             "lunch": "ランチ",
-            "dinner": "ディナー"
+            "dinner": "ディナー",
+            "dateRequired": "ご来店日を選択してください。",
+            "close": "閉じる"
         },
         "num": {
             "name": "ご来店人数",
