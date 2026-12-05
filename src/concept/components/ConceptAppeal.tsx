@@ -49,7 +49,7 @@ const Appeal = () => {
 
                 </div>
                 <div className='bg-blue-900'>
-                    <img className='translate-x-3 translate-y-3 border border-black' src='/images/foodimg.jpg' alt='image of ala carte' height={300} width={300} />
+                    <img className='translate-x-3 translate-y-3 border border-black' src='/images/foodimg.jpg' alt='ala carte dishes' height={300} width={300} />
                 </div>
             </div>
         </motion.div>

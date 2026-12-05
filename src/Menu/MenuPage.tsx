@@ -1,3 +1,4 @@
+import PageTitle from '../components/ui/PageTitle'
 import MenuNav from './MenuNav'
 import ACourse from './ACourse'
 import Lunch from './Lunch'
@@ -9,6 +10,7 @@ const MenuPage = ({ }) => {
       const { t } = useTranslation();
     return (
         <div id='menu-page' className='px-[5%] md:px-0 md:gap-20 w-full text-[16px] mb-20'>
+             <PageTitle>{t('navbar.menu')}</PageTitle>
              {/* <div className='text-center border py-5 px-10 border-red-600 mb-0 mt-5 md:mb-10 md:mt-0'>
                 <p className='text-red-600 text-md'>
                 {t('notice.menu')}

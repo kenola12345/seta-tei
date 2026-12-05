@@ -1,11 +1,13 @@
 import { useTranslation } from 'react-i18next'
+import PageTitle from '../components/ui/PageTitle';
 import Address from './components/Address';
 import How from './components/How';
 import { motion } from 'framer-motion';
 const Access = ({ }) => {
-  const { i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <div className='flex flex-col gap-10 items-center mb-10'>
+      <PageTitle>{t('navbar.access')}</PageTitle>
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

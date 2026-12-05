@@ -15,11 +15,11 @@ const Footer = ({ }) => {
                 <span className='text-[16px]'>046-887-0099</span>
             </a>
             <div className='flex  justify-center gap-5 items-center h-fit  text-[25px]'>
-                <a href='https://www.instagram.com/hayama_setatei/' className='hover:text-black duration-300'>
-                    <CiInstagram />
+                <a href='https://www.instagram.com/hayama_setatei/' aria-label='Instagram' className='hover:text-black duration-300'>
+                    <CiInstagram aria-hidden='true' />
                 </a>
-                <a href='https://www.facebook.com/hayamasetatei/' className='hover:text-black duration-300'>
-                    <CiFacebook />
+                <a href='https://www.facebook.com/hayamasetatei/' aria-label='Facebook' className='hover:text-black duration-300'>
+                    <CiFacebook aria-hidden='true' />
                 </a>
             </div>
             <p className=''>

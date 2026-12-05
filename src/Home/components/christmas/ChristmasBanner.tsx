@@ -45,10 +45,10 @@ const ChristmasBanner = ({ }) => {
                 >
                     Merry Christmas
                 </p>
-                <p className='mt-1 md:mt-2 font-bold text-[13px] sm:text-base md:text-xl tracking-wider'>
+                <p className='mt-1 md:mt-2 font-bold whitespace-nowrap text-[11px] sm:text-base md:text-xl tracking-wide md:tracking-wider'>
                     {t('homePage.christmas.bannerTitle')}
                 </p>
-                <p className='text-[11px] sm:text-sm md:text-base'>
+                <p className='text-[10px] sm:text-sm md:text-base'>
                     {t('homePage.christmas.bannerSub')}
                 </p>
                 <span className='mt-2 md:mt-3 w-fit rounded-full bg-white text-[#b3121a] font-bold text-[11px] sm:text-sm px-3 sm:px-5 py-[2px] sm:py-1 group-hover:bg-[#ffd76a] duration-300'>
@@ -56,7 +56,7 @@ const ChristmasBanner = ({ }) => {
                 </span>
             </div>
             {/* 日付タグ(ツリーを隠さないよう、赤パネルと写真の境目の下寄りに置く) */}
-            <div className='absolute left-[42%] bottom-2 md:bottom-4 -rotate-6 grid place-content-center rounded-full bg-white text-[#b3121a] font-bold text-center leading-tight shadow-lg border-2 border-dashed border-[#e39a1b] w-[56px] h-[56px] sm:w-[78px] sm:h-[78px] md:w-[92px] md:h-[92px]'>
+            <div className='absolute left-[42%] bottom-2 md:bottom-4 -rotate-6 hidden sm:grid place-content-center rounded-full bg-white text-[#b3121a] font-bold text-center leading-tight shadow-lg border-2 border-dashed border-[#e39a1b] w-[56px] h-[56px] sm:w-[78px] sm:h-[78px] md:w-[92px] md:h-[92px]'>
                 <span className='text-[9px] sm:text-[11px] md:text-xs'>12/24 · 25</span>
                 <span className='text-[12px] sm:text-lg md:text-xl'>{t('homePage.christmas.bannerTag')}</span>
             </div>

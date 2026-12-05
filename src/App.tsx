@@ -11,6 +11,7 @@ import Concept from './concept/Concept'
 import MenuPage from './Menu/MenuPage'
 import { Analytics } from '@vercel/analytics/react';
 import ChristmasPage from './Christmas/ChristmasPage'
+import SkipLink from './components/ui/SkipLink'
 import Login from './login/Login'
 import Admin from './admin/Admin';
 WebFont.load({
@@ -21,9 +22,11 @@ WebFont.load({
 const App = () => {
   return (
     <div id='page-wrapper' className='lg:p-[1%]  '>
+      <SkipLink />
       <LanguageBtn />
       <div className='max-w-[1000px] font-EB-garamond text-[14px] flex flex-col mx-auto border px-[2%] lg:py-[2%] bg-white shadow-md'>
         <Navbar />
+        <main id='main' tabIndex={-1} className='w-full flex flex-col flex-grow focus:outline-none'>
         <Routes>
           <Route path='/' element={<Homeage />} />
           <Route path='/chef' element={<Chef />} />
@@ -36,6 +39,7 @@ const App = () => {
           <Route path='/admin' element={<Admin />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+        </main>
         <Footer />
         <Analytics />
       </div>

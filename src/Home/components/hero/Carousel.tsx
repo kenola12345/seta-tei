@@ -1,6 +1,8 @@
 import { FC, useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { GrNext, GrPrevious } from 'react-icons/gr'
+import { FiChevronLeft, FiChevronRight } from 'react-icons/fi'
+import { BsPause, BsPlay } from 'react-icons/bs'
+import { useTranslation } from 'react-i18next'
 
 const images = [
     "/images/top-1.jpg",
@@ -10,6 +12,13 @@ const images = [
 ]
 
 const Carousel = ({ }) => {
+    const { t } = useTranslation()
+    // 動きを減らす設定のユーザーには、自動再生を止めフェードも無効にする(WCAG 2.2.2 / 2.3.3)
+    const [reduceMotion] = useState<boolean>(
+        () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    )
+    // 自動で切り替わるスライドを、利用者が一時停止できるようにする(WCAG 2.2.2)
+    const [paused, setPaused] = useState<boolean>(reduceMotion)
     const [currentSlide, setCurrentSlide] = useState<number>(0)
     const [nextSlide, setNextSlide] = useState<number>(1)
     const [prevSlide, setPrevSlide] = useState<number>(images.length - 1)
@@ -35,6 +44,7 @@ const Carousel = ({ }) => {
         
     }
     useEffect(()=>{
+        if (paused) return
         let timer = setInterval(() => {
             handleShowPrev()
         }, 10000);
@@ -51,8 +61,8 @@ const Carousel = ({ }) => {
             <AnimatePresence key={currentSlide}>
                 <motion.div   
                     initial={{ opacity: 0 }}
-                    animate={{ opacity: 1, transition: { duration: 2 } }}
-                    exit={{ opacity: 0, transition: { delay: 0.5, duration: 2 } }}
+                    animate={{ opacity: 1, transition: { duration: reduceMotion ? 0 : 2 } }}
+                    exit={{ opacity: 0, transition: { delay: reduceMotion ? 0 : 0.5, duration: reduceMotion ? 0 : 2 } }}
                     className='z-10 relative '>
                     <img
                         className='min-h-[400px]  md:h-auto object-cover'
@@ -83,13 +93,21 @@ const Carousel = ({ }) => {
                     />
                 </motion.div>}
             </AnimatePresence>
-            <button onClick={() => {handleShowNext()}}
-                className='absolute top-[45%] right-[5%] z-20 opacity-0 text-[28px] duration-300 hover:scale-125'>
-                <GrNext />
+            <button type='button' onClick={() => {handleShowNext()}}
+                aria-label={t('navbar.slideNext') as string}
+                className='absolute top-1/2 -translate-y-1/2 right-[2%] z-20 grid place-content-center w-11 h-11 text-white text-[40px] opacity-90 hover:opacity-100 hover:scale-110 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white'>
+                <FiChevronRight aria-hidden='true' strokeWidth={1.2} />
             </button>
-            <button onClick={() => {handleShowPrev()}}
-                className='absolute top-[45%] left-[5%] z-20  text-[28px] opacity-0 duration-300 hover:scale-125'>
-                <GrPrevious />
+            <button type='button' onClick={() => {handleShowPrev()}}
+                aria-label={t('navbar.slidePrev') as string}
+                className='absolute top-1/2 -translate-y-1/2 left-[2%] z-20 grid place-content-center w-11 h-11 text-white text-[40px] opacity-90 hover:opacity-100 hover:scale-110 drop-shadow-[0_1px_3px_rgba(0,0,0,0.7)] duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white'>
+                <FiChevronLeft aria-hidden='true' strokeWidth={1.2} />
+            </button>
+            <button type='button' onClick={() => setPaused(!paused)}
+                aria-label={t(paused ? 'navbar.slidePlay' : 'navbar.slidePause') as string}
+                aria-pressed={paused}
+                className='absolute bottom-3 right-3 z-20 grid place-content-center w-6 h-6 text-white text-[24px] drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)] hover:scale-110 duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white'>
+                {paused ? <BsPlay aria-hidden='true' /> : <BsPause aria-hidden='true' />}
             </button>
         </div>
     )

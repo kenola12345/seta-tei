@@ -1,18 +1,42 @@
 {
     "en": {
-       "home" :"Home",
-       "about" :"Chef",
-       "menu" : "Menu",
-       "reserve":"Reservation",
-       "access": "Access",
-       "concept":"Concept"
+        "home": "Home",
+        "about": "Chef",
+        "menu": "Menu",
+        "reserve": "Reservation",
+        "access": "Access",
+        "concept": "Concept",
+        "label": "Main navigation",
+        "skip": "Skip to main content",
+        "menuOpen": "Open menu",
+        "menuClose": "Close menu",
+        "call": "Call the restaurant",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "slidePause": "Pause slideshow",
+        "slidePlay": "Play slideshow",
+        "slideNext": "Next slide",
+        "slidePrev": "Previous slide",
+        "siteName": "HAYAMA Setatei"
     },
     "ja": {
-        "home" :"ホーム",
-        "about" :"シェフ",
-        "menu" : "メニュー",
-        "reserve":"予約する",
+        "home": "ホーム",
+        "about": "シェフ",
+        "menu": "メニュー",
+        "reserve": "予約する",
         "access": "アクセス",
-        "concept":"コンセプト"
+        "concept": "コンセプト",
+        "label": "メインナビゲーション",
+        "skip": "メインコンテンツへ移動",
+        "menuOpen": "メニューを開く",
+        "menuClose": "メニューを閉じる",
+        "call": "お店に電話をかける",
+        "instagram": "Instagram",
+        "facebook": "Facebook",
+        "slidePause": "スライドショーを停止",
+        "slidePlay": "スライドショーを再生",
+        "slideNext": "次のスライド",
+        "slidePrev": "前のスライド",
+        "siteName": "HAYAMA せた亭"
     }
 }

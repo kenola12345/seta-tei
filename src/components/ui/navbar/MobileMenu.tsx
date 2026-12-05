@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useTranslation } from 'react-i18next';
@@ -8,8 +8,15 @@ interface MobileMenuProps {
 
 const MobileMenu: FC<MobileMenuProps> = ({ setOpenMenu }) => {
     const { t, i18n } = useTranslation();
+    // Esc キーでメニューを閉じられるようにする(キーボード操作への配慮)
+    useEffect(() => {
+        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpenMenu(false) }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+    }, [setOpenMenu])
     return (
         <motion.div
+            id='mobile-menu'
             initial={{ opacity: 0 }}
             animate={{ opacity: 1  }}
             transition={{ duration: 0.4, ease: 'easeInOut' }}
