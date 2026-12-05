@@ -12,6 +12,7 @@ import footer from './i18n/locales/Footer.json'
 import realmenu from './i18n/locales/Menu.json'
 import reservationPage from './i18n/locales/ReservationPage.json'
 import appeal from './i18n/locales/Home/Appeal.json'
+import christmas from './i18n/locales/Home/Christmas.json'
 import form  from './i18n/locales/Home/form.json' 
 
 i18n
@@ -38,7 +39,8 @@ i18n
                         form:{...form.en},
                         menu:{...menu.en},
                         access:{...access.en},
-                        appeal:{...appeal.en}
+                        appeal:{...appeal.en},
+                        christmas:{...christmas.en}
                     },
                     navbar: {
                         ...navbar.en
@@ -66,7 +68,8 @@ i18n
                         form:{...form.ja},
                         menu:{...menu.ja},
                         access:{...access.ja},
-                        appeal:{...appeal.ja}
+                        appeal:{...appeal.ja},
+                        christmas:{...christmas.ja}
                     },
                     navbar: {
                         ...navbar.ja

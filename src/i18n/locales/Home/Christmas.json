@@ -1,0 +1,100 @@
+{
+    "en": {
+        "title": "2026 Christmas Course",
+        "period": "Thursday, December 24 and Friday, December 25",
+        "only": "Only the Christmas course is served on these days.",
+        "select": {
+            "name": "Choice Course",
+            "price": "¥7,500",
+            "note": "Lunch only"
+        },
+        "full": {
+            "name": "Full Course",
+            "price": "¥12,500"
+        },
+        "choose": "Choose either fish or meat",
+        "amuse": "Amuse",
+        "amuseDish": "Small delights",
+        "cold": "Cold Appetizer",
+        "coldDish": "Winter vegetable terrine",
+        "warm": "Warm Appetizer",
+        "warmDish": "Shellfish ravioli with mushroom sauce",
+        "fish": "Fish",
+        "fishDish": "Flounder roll with champagne sauce",
+        "meat": "Meat",
+        "meatDish": "Roast Hayama Ishii Queen Beef",
+        "dessert": "Dessert",
+        "dessertDish": "Warm chocolate tart with pistachio ice cream",
+        "coffee": "Coffee or tea",
+        "reserve": "Reservations open — by phone or on this website",
+        "tel": "046-887-0099",
+        "cta": "Make A Reservation",
+        "caution": "The menu is subject to change depending on ingredient availability.",
+        "bannerTitle": "2026 Christmas Course",
+        "bannerSub": "Dec 24 & 25 — Reservations open",
+        "photosTitle": "Dishes & Our Christmas Tree",
+        "photosNote": "* Photos are from last year's Christmas course and may differ from this year's menu.",
+        "backToMenu": "View regular menu",
+        "photo": {
+            "tree": "Christmas tree in the restaurant",
+            "tree2": "Christmas tree in the restaurant",
+            "amuse": "Amuse",
+            "cocktail": "Seafood and beetroot cocktail",
+            "pie": "Duck and burdock pie",
+            "fish": "Scaled-grilled tilefish",
+            "beef": "Roast Hayama Ishii Farm Queen Beef",
+            "dessert": "Cool chocolat"
+        },
+        "bannerBtn": "Reserve now",
+        "bannerTag": "ONLY"
+    },
+    "ja": {
+        "title": "2026 クリスマスコースメニュー",
+        "period": "12月24日(木)、25日(金)",
+        "only": "この期間はクリスマスコースメニューのみのご提供です。",
+        "select": {
+            "name": "お選びコース",
+            "price": "¥7,500",
+            "note": "ランチタイムのみ"
+        },
+        "full": {
+            "name": "フルコース",
+            "price": "¥12,500"
+        },
+        "choose": "以下お魚かお肉をお選びいただきます",
+        "amuse": "アミューズ",
+        "amuseDish": "小さなお楽しみたち",
+        "cold": "冷前菜",
+        "coldDish": "冬野菜のテリーヌ",
+        "warm": "温前菜",
+        "warmDish": "貝類のラビオリ きのこソース",
+        "fish": "魚料理",
+        "fishDish": "平目のロール シャンパンソース",
+        "meat": "肉料理",
+        "meatDish": "葉山石井クィーンビーフのロースト",
+        "dessert": "デザート",
+        "dessertDish": "温かなチョコレートタルト ピスタチオのアイスクリーム添え",
+        "coffee": "コーヒーまたは紅茶",
+        "reserve": "ご予約受付中!! お電話あるいはホームページでお待ちしております",
+        "tel": "046-887-0099",
+        "cta": "予約を取る",
+        "caution": "メニューは予定です。材料の仕入れ状況によっては変更の可能性があります",
+        "bannerTitle": "2026 クリスマスコース",
+        "bannerSub": "12/24(木)・25(金) ご予約受付中",
+        "photosTitle": "お料理・店内の写真",
+        "photosNote": "※写真は昨年のクリスマスコースのものです。今年のメニューとは異なる場合があります。",
+        "backToMenu": "通常メニューを見る",
+        "photo": {
+            "tree": "店内のクリスマスツリー",
+            "tree2": "店内のクリスマスツリー",
+            "amuse": "アミューズ",
+            "cocktail": "海の幸とビーツのカクテル",
+            "pie": "鴨とごぼうのパイ包み",
+            "fish": "甘鯛のうろこ焼き",
+            "beef": "葉山石井ファーム クイーンビーフのロースト",
+            "dessert": "クールショコラ"
+        },
+        "bannerBtn": "ご予約はこちら",
+        "bannerTag": "限定"
+    }
+}

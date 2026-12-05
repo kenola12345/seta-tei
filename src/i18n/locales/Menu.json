@@ -1,6 +1,7 @@
 {
     "en": {
         "pdf": "Menu PDF",
+        "christmas": "Christmas Course",
         "warning":"(incl. tax, no service charge)",
         "basic":{
             "soba":"Shinshu Azumino Soba",
@@ -64,6 +65,7 @@
     },
     "ja": {
         "pdf":"メニュー PDF",
+        "christmas": "クリスマスコース",
         "warning":"(税込、サービス料なし）",
         "basic":{
             "soba":"信州安曇野そば",

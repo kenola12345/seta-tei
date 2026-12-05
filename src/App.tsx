@@ -10,6 +10,7 @@ import LanguageBtn from './components/ui/navbar/LanguageBtn'
 import Concept from './concept/Concept'
 import MenuPage from './Menu/MenuPage'
 import { Analytics } from '@vercel/analytics/react';
+import ChristmasPage from './Christmas/ChristmasPage'
 import Login from './login/Login'
 import Admin from './admin/Admin';
 WebFont.load({
@@ -28,6 +29,7 @@ const App = () => {
           <Route path='/chef' element={<Chef />} />
           <Route path='/concept' element={<Concept />} />
           <Route path='/menu' element={<MenuPage />} />
+          <Route path='/christmas' element={<ChristmasPage />} />
           <Route path='/reserve' element={<Reservation />} />
           <Route path='/access' element={<Access />} />
           <Route path='/login' element={<Login />} />
